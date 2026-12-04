@@ -115,7 +115,7 @@
       <label class="hp" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
       <div id="status" class="status" role="status" hidden></div>
       <div class="form-foot">
-        <small>We use your information only to respond to your request and provide service. We never sell or rent it.</small>
+        <small>We use your information only to respond to your request and provide service. We record the IP address and time of your agreement. We never sell or rent your information.</small>
         <button class="btn btn-primary" id="submit" type="submit">Request service</button>
       </div>
     </form>
@@ -165,6 +165,9 @@ form.addEventListener("submit", async (e) => {
     const el = document.getElementById(id);
     if (!el.value.trim()) return fail("Please fill in your name, phone and full service address.", el);
   }
+  const phoneEl = document.getElementById("phone");
+  const phoneDigits = phoneEl.value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  if (phoneDigits.length !== 10) return fail("Please enter a 10 digit phone number.", phoneEl);
   const forOrg = form.querySelector('input[name="service_for"]:checked').value === "An organization";
   const org = document.getElementById("organization");
   if (forOrg && !org.value.trim()) return fail("Please enter the organization's name.", org);
@@ -200,6 +203,18 @@ form.addEventListener("submit", async (e) => {
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending";
+  // Record the request and terms acceptance in the member system. Web3Forms below still emails the team.
+  try{
+    await fetch("/api/intake", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        service_for: data.service_for, organization: data.organization, name: data.name, phone: data.phone, email: data.email,
+        street: fd.get("street"), unit: fd.get("unit"), city: fd.get("city"), state: fd.get("state"), zip: fd.get("zip"),
+        eligibility: picked, referral: data.referral, terms_agreed: "Yes", terms_version: TERMS_VERSION, botcheck: data.botcheck
+      })
+    });
+  } catch {}
   try{
     const res = await fetch("https://api.web3forms.com/submit", {
       method:"POST",
