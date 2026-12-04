@@ -285,3 +285,19 @@ footer{padding-block:40px 48px;font-size:.9rem;color:var(--muted);border-top:1px
 .benefits-note a{color:var(--accent);font-weight:600}
 @media (max-width: 1000px){.benefits{grid-template-columns:1fr 1fr}}
 @media (max-width: 560px){.benefits{grid-template-columns:1fr}}
+
+/* Service request form */
+.req-form{margin-top:32px}
+.req-form fieldset{border:0;margin:0;padding:0;display:grid;gap:12px;min-width:0}
+.req-form legend{font-weight:700;font-size:1.05rem;margin-bottom:4px;padding:0}
+.req-form .hint{color:var(--muted);font-size:.92rem;margin:0}
+.choice{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-weight:500;font-size:.98rem;line-height:1.45;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;transition:border-color .15s, background .15s}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.choice input{width:20px;height:20px;margin:1px 0 0;padding:0;accent-color:var(--accent);box-shadow:none}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
+.agree{border-top:1px solid var(--line);padding-top:20px}
+.agree .choice{border:0;padding:0;background:none;font-size:.92rem;font-weight:400;color:var(--muted)}
+.agree .choice:has(input:checked){background:none}
+.agree a{color:var(--accent);font-weight:600}
+@media (max-width:640px){.choice-row,.row3{grid-template-columns:1fr}}

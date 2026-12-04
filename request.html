@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request Service · Digital Dignity</title>
+<meta name="description" content="Request internet service from Digital Dignity. Confirm your eligibility, agree to the program terms, and a member of our team will reach out.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e6b63'/%3E%3Crect x='7' y='19' width='3.5' height='6' rx='1' fill='%23fff'/%3E%3Crect x='12.5' y='15' width='3.5' height='10' rx='1' fill='%23fff'/%3E%3Crect x='18' y='11' width='3.5' height='14' rx='1' fill='%23fff'/%3E%3Crect x='23.5' y='7' width='3.5' height='18' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css?v=5">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Digital Dignity home">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Digital Dignity
+    </a>
+    <ul>
+      <li><a href="./#membership">Get connected</a></li>
+      <li><a href="./#programs">Programs</a></li>
+      <li><a href="./#coverage">Coverage</a></li>
+      <li><a href="eligibility.html">Eligibility</a></li>
+      <li><a href="./#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="./#contact">Contact us</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="doc">
+    <span class="kicker">Get connected</span>
+    <h1>Request service</h1>
+    <p class="intro">Tell us where you need internet and which eligibility statements apply to you. A member of our team will reach out to confirm coverage at your address and walk you through next steps. Membership is free, and plans run as low as $10 a month.</p>
+
+    <form id="request-form" class="req-form" novalidate>
+      <fieldset>
+        <legend>Who is the service for?</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="service_for" value="My household" checked> My household</label>
+          <label class="choice"><input type="radio" name="service_for" value="An organization"> An organization</label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="org-field" hidden>
+        <label for="organization">Organization name</label>
+        <input id="organization" name="organization" type="text" autocomplete="organization">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span class="opt">(optional)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="street">Service address</label>
+          <input id="street" name="street" type="text" autocomplete="address-line1" required>
+        </div>
+        <div class="field">
+          <label for="unit">Apt or unit <span class="opt">(optional)</span></label>
+          <input id="unit" name="unit" type="text" autocomplete="address-line2">
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" name="city" type="text" autocomplete="address-level2" required>
+        </div>
+        <div class="field">
+          <label for="state">State</label>
+          <input id="state" name="state" type="text" autocomplete="address-level1" maxlength="20" required>
+        </div>
+        <div class="field">
+          <label for="zip">ZIP code</label>
+          <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required>
+        </div>
+      </div>
+      <p class="hint">Not sure we reach you? Check your address on our <a href="./#coverage">coverage map</a>.</p>
+
+      <fieldset id="elig">
+        <legend>Which of these apply to you?</legend>
+        <p class="hint">Check every statement that is true for you. At least one is required.</p>
+        <label class="choice"><input type="checkbox" name="eligibility" value="Student, or parent or guardian of a student who lives with me"> I am a student, or a parent or guardian of a student who lives with me.</label>
+        <label class="choice"><input type="checkbox" name="eligibility" value="Needs internet to look for work, do my job or take part in job training"> I need internet to look for work, do my job or take part in job training.</label>
+        <label class="choice"><input type="checkbox" name="eligibility" value="Represents a nonprofit, school, library or community organization"> I represent a nonprofit, school, library or community organization.</label>
+        <label class="choice"><input type="checkbox" name="eligibility" value="Cost of internet is a barrier, or affordable broadband is limited where I live"> The cost of internet is a barrier for my household, or affordable broadband is limited where I live.</label>
+        <label class="choice"><input type="checkbox" name="eligibility" value="Household needs a dependable connection for healthcare"> My household needs a dependable connection for healthcare, such as video visits or managing prescriptions.</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="referral">How did you hear about us? <span class="opt">(optional)</span></label>
+        <input id="referral" name="referral" type="text" placeholder="A school, library, community organization or partner location">
+      </div>
+
+      <div class="agree">
+        <label class="choice"><input type="checkbox" id="agree" name="terms_agreed" value="Yes"> <span>I confirm that the information I gave is accurate, that the eligibility statements I checked are true for me, and that I am 18 or older. I agree to the Digital Dignity <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="eligibility.html" target="_blank" rel="noopener">eligibility and program terms</a>.</span></label>
+      </div>
+
+      <label class="hp" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+      <div id="status" class="status" role="status" hidden></div>
+      <div class="form-foot">
+        <small>We use your information only to respond to your request and provide service. We never sell or rent it.</small>
+        <button class="btn btn-primary" id="submit" type="submit">Request service</button>
+      </div>
+    </form>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Digital Dignity is a nonprofit organization recognized as tax exempt under Section 501(c)(3) of the Internal Revenue Code. <a href="eligibility.html">Eligibility and program terms</a> · <a href="terms.html">Terms of Service</a></p>
+    <p>© 2026 Digital Dignity</p>
+  </div>
+</footer>
+
+<script>
+// Web3Forms access key (public by design; safe in page source)
+const WEB3FORMS_ACCESS_KEY = "b89aaa4d-adb0-45b5-afa8-1cb0b869fc75";
+// Bump this whenever the eligibility or program terms change, so each request records the version agreed to.
+const TERMS_VERSION = "Terms of Service and eligibility and program terms, as posted December 4, 2026";
+
+const form = document.getElementById("request-form");
+const statusEl = document.getElementById("status");
+const submitBtn = document.getElementById("submit");
+const orgField = document.getElementById("org-field");
+
+form.addEventListener("change", (e) => {
+  if (e.target.name === "service_for"){
+    orgField.hidden = e.target.value !== "An organization";
+  }
+});
+
+function showStatus(kind, text){
+  statusEl.className = "status " + kind;
+  statusEl.textContent = text;
+  statusEl.hidden = false;
+}
+
+function fail(text, el){
+  showStatus("err", text);
+  if (el) el.focus();
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  statusEl.hidden = true;
+
+  for (const id of ["name","phone","street","city","state","zip"]){
+    const el = document.getElementById(id);
+    if (!el.value.trim()) return fail("Please fill in your name, phone and full service address.", el);
+  }
+  const forOrg = form.querySelector('input[name="service_for"]:checked').value === "An organization";
+  const org = document.getElementById("organization");
+  if (forOrg && !org.value.trim()) return fail("Please enter the organization's name.", org);
+  const email = document.getElementById("email");
+  if (email.value.trim() && !email.checkValidity()) return fail("That email address does not look right. Please check it and try again.", email);
+
+  const picked = [...form.querySelectorAll('input[name="eligibility"]:checked')].map(i => i.value);
+  if (!picked.length) return fail("Please check at least one eligibility statement that is true for you.", form.querySelector('input[name="eligibility"]'));
+
+  const agree = document.getElementById("agree");
+  if (!agree.checked) return fail("Please confirm your information and agree to the terms to request service.", agree);
+
+  const fd = new FormData(form);
+  const data = {
+    access_key: WEB3FORMS_ACCESS_KEY,
+    subject: "Service request: " + fd.get("name").trim() + ", " + fd.get("city").trim() + " " + fd.get("state").trim(),
+    from_name: "Digital Dignity website",
+    service_for: fd.get("service_for"),
+    organization: forOrg ? fd.get("organization") : "",
+    name: fd.get("name"),
+    phone: fd.get("phone"),
+    email: fd.get("email"),
+    service_address: [fd.get("street"), fd.get("unit")].filter(s => s && s.trim()).join(", ") + ", " + fd.get("city") + ", " + fd.get("state") + " " + fd.get("zip"),
+    eligibility_statements: picked.join("; "),
+    referral: fd.get("referral"),
+    terms_agreed: "Yes",
+    terms_version: TERMS_VERSION,
+    agreed_at: new Date().toISOString(),
+    page: location.href,
+    botcheck: fd.get("botcheck") ? true : ""
+  };
+  if (data.email) data.replyto = data.email;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending";
+  try{
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(data)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.success){
+      form.reset();
+      orgField.hidden = true;
+      showStatus("ok", "Thank you. We received your request, and a member of our team will reach out to confirm coverage and next steps.");
+      statusEl.scrollIntoView({behavior:"smooth", block:"center"});
+    } else {
+      fail("Your request did not go through. Please try again in a moment.");
+    }
+  } catch {
+    fail("We could not reach the server. Check your connection and try again.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Request service";
+  }
+});
+</script>
+</body>
+</html>
